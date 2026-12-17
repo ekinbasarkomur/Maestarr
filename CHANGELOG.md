@@ -7,6 +7,8 @@ change behaviour.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-17
+
 ### Added
 - **Caching**: watch history, libraries, favourites and the taste profile are kept in
   the database, so pages open at once even after a restart. They refresh when older
@@ -53,6 +55,11 @@ change behaviour.
 - "Database is locked" errors (failed logins, chats that would not delete) while
   suggestions were being recorded: the database now uses write-ahead logging and
   shown suggestions are saved in one short write.
+- **Telegram chat stopped answering** in two cases: after typing a new message
+  instead of pressing Approve/Deny ("message history contains unprocessed tool
+  calls"), and in long chats once an older reply had a "thinking" block ("Invalid
+  `signature` in `thinking` block"). Skipped approvals are now recorded as not done,
+  and thinking from finished turns is dropped before the chat is sent again.
 
 ## [0.5.0] - 2026-10-15
 
@@ -166,7 +173,8 @@ The first public release.
 - Long release searches are allowed up to 30 minutes, with a clear message.
 - A chat that contained a "thinking" reply no longer fails on the next message.
 
-[Unreleased]: https://github.com/ekinbasarkomur/Maestarr/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/ekinbasarkomur/Maestarr/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/ekinbasarkomur/Maestarr/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/ekinbasarkomur/Maestarr/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/ekinbasarkomur/Maestarr/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/ekinbasarkomur/Maestarr/compare/v0.3.0...v0.4.0
