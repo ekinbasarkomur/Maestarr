@@ -94,8 +94,9 @@ class TelegramChannel:
     async def run(self, chat_id: int, cid: str, *, prompt: Optional[str] = None,
                   results: Optional[DeferredToolResults] = None) -> None:
         from maestarr.agent.agent import get_agent
+        from maestarr.agent.history import repair_history
 
-        history = await self.store.messages(cid)
+        history = repair_history(await self.store.messages(cid), new_prompt=prompt is not None)
         typing = asyncio.create_task(self.typing(chat_id))
         token = CHANNEL.set("telegram")
         try:
